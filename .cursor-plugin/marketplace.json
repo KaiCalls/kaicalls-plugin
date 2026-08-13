@@ -1,0 +1,17 @@
+{
+  "name": "kaicalls",
+  "owner": {
+    "name": "KaiCalls",
+    "email": "support@kaicalls.com"
+  },
+  "metadata": {
+    "description": "Official KaiCalls plugin marketplace for AI phone agents and the hosted KaiCalls MCP connector."
+  },
+  "plugins": [
+    {
+      "name": "kaicalls",
+      "source": "plugins/kaicalls",
+      "description": "Give your AI agent a phone with KaiCalls."
+    }
+  ]
+}

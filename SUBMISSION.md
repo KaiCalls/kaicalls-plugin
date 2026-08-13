@@ -31,6 +31,18 @@ Install:
 codex plugin marketplace add KaiCalls/kaicalls-plugin
 ```
 
+## Cursor Marketplace
+
+Cursor manifests:
+
+```text
+.cursor-plugin/marketplace.json
+plugins/kaicalls/.cursor-plugin/plugin.json
+plugins/kaicalls/mcp.json
+```
+
+Submit the public repository at `https://cursor.com/marketplace/publish` and select the **Productivity** category.
+
 ## Directory Submission
 
 Use either:
@@ -46,5 +58,7 @@ Required checks:
 claude plugin validate . --strict
 claude plugin validate plugins/kaicalls --strict
 ```
+
+For Cursor, also validate that both `.cursor-plugin` JSON files and `plugins/kaicalls/mcp.json` parse successfully before submission.
 
 The plugin zip has the plugin files at archive root, so validators should also pass after extracting the zip and running validation from the extracted directory.

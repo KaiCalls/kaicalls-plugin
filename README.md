@@ -2,7 +2,7 @@
 
 Official KaiCalls plugin distribution repository.
 
-KaiCalls gives AI agents a phone. This repository packages the KaiCalls plugin for Claude Code, Codex, and compatible agent runtimes. The plugin bundles public KaiCalls usage skills and the hosted KaiCalls MCP connector at:
+KaiCalls gives AI agents a phone. This repository packages the KaiCalls plugin for Cursor, Claude Code, Codex, and compatible agent runtimes. The plugin bundles public KaiCalls usage skills and the hosted KaiCalls MCP connector at:
 
 ```text
 https://www.kaicalls.com/api/mcp
@@ -10,7 +10,7 @@ https://www.kaicalls.com/api/mcp
 
 ## Quick Answer
 
-**What is the KaiCalls plugin?** It is the official KaiCalls plugin bundle for Claude Code, Codex, and compatible agent runtimes.
+**What is the KaiCalls plugin?** It is the official KaiCalls plugin bundle for Cursor, Claude Code, Codex, and compatible agent runtimes.
 
 **Who should install it?** Install it when an AI coding or operations agent should understand KaiCalls, connect to the hosted MCP server, review call context, or help with approved KaiCalls workflows.
 
@@ -41,6 +41,10 @@ codex plugin marketplace add KaiCalls/kaicalls-plugin
 
 Then open the Codex plugin directory, choose the KaiCalls marketplace, and install KaiCalls.
 
+## Install In Cursor
+
+KaiCalls is packaged for Cursor with a native `.cursor-plugin/plugin.json` manifest and `mcp.json`. In Cursor's Plugins marketplace, find KaiCalls under **Productivity** and choose **Add**.
+
 ## Plugin Contents
 
 The plugin lives at:
@@ -52,7 +56,9 @@ plugins/kaicalls
 It includes:
 
 - `.claude-plugin/plugin.json`
+- `.cursor-plugin/plugin.json`
 - `.codex-plugin/plugin.json`
+- `mcp.json`
 - `.mcp.json`
 - Skills for KaiCalls usage, REST API integrations, and signup
 - Commands for account connection, recent call review, and approved outbound calls
