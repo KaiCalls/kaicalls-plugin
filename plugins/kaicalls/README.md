@@ -26,7 +26,7 @@ KaiCalls gives AI agents a phone. Use this plugin to connect an agent to the hos
 
 - A KaiCalls account
 - For MCP/OAuth workflows: sign in to KaiCalls when your client prompts you
-- For REST/API-key workflows: a KaiCalls API key from `https://www.kaicalls.com/dashboard/settings/api`
+- For REST/API-key workflows: a KaiCalls API key from `https://www.kaicalls.com/dashboard/settings/api-keys`
 
 ## MCP Connector
 

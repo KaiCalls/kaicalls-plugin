@@ -1,114 +1,71 @@
-# KaiCalls Plugin
+<p align="center">
+  <a href="https://www.kaicalls.com/ai-agents?utm_source=github&utm_medium=readme">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaiCalls/kaicalls-plugin/main/assets/hero-dark.webp">
+      <img src="https://raw.githubusercontent.com/KaiCalls/kaicalls-plugin/main/assets/hero-light.webp" alt="KaiCalls. Give your agent a phone. One plugin for Claude Code, Codex and Cursor. Your agent asks, Kai makes the call." width="100%">
+    </picture>
+  </a>
+</p>
 
-Official KaiCalls plugin distribution repository.
+Your agent can write and search. With this plugin it can also phone a business. Give it a number and a question. Kai makes the call, and your agent gets back what the business said, in writing.
 
-KaiCalls gives AI agents a phone. This repository packages the KaiCalls plugin for Cursor, Claude Code, Codex, and compatible agent runtimes. The plugin bundles public KaiCalls usage skills and the hosted KaiCalls MCP connector at:
+It connects to the hosted KaiCalls server at `https://www.kaicalls.com/api/mcp`, so there's nothing to run yourself. You sign in to KaiCalls the first time you use it.
 
-```text
-https://www.kaicalls.com/api/mcp
-```
+## Install
 
-## Quick Answer
-
-**What is the KaiCalls plugin?** It is the official KaiCalls plugin bundle for Cursor, Claude Code, Codex, and compatible agent runtimes.
-
-**Who should install it?** Install it when an AI coding or operations agent should understand KaiCalls, connect to the hosted MCP server, review call context, or help with approved KaiCalls workflows.
-
-**Does it install a phone system?** No. KaiCalls is a hosted SaaS. This plugin gives the agent instructions, skills, commands, and connector metadata for working with the hosted KaiCalls API and MCP endpoint.
-
-**Is this the WordPress plugin?** No. Use the approved [KaiCalls AI Intake plugin](https://wordpress.org/plugins/kaicalls-ai-intake/) for WordPress website lead capture.
-
-**Is this the SDK?** No. Use [kaicalls-js](https://github.com/KaiCalls/kaicalls-js) or [kaicalls-python](https://github.com/KaiCalls/kaicalls-python) for application code.
-
-## Install In Claude Code
+**Claude Code**
 
 ```bash
 claude plugin marketplace add KaiCalls/kaicalls-plugin
 claude plugin install kaicalls@kaicalls
 ```
 
-Then start a new Claude Code session and use:
+Start a new session and run `/kaicalls:connect`.
 
-```text
-/kaicalls:connect
-```
-
-## Install In Codex
+**Codex**
 
 ```bash
 codex plugin marketplace add KaiCalls/kaicalls-plugin
 ```
 
-Then open the Codex plugin directory, choose the KaiCalls marketplace, and install KaiCalls.
+Open the plugin directory, choose the KaiCalls marketplace and install KaiCalls.
 
-## Install In Cursor
+**Cursor**
 
-KaiCalls is packaged for Cursor with a native `.cursor-plugin/plugin.json` manifest and `mcp.json`. In Cursor's Plugins marketplace, find KaiCalls under **Productivity** and choose **Add**.
+The Cursor manifest is in [`plugins/kaicalls/.cursor-plugin`](plugins/kaicalls/.cursor-plugin). You can also [add the server to Cursor in one click](https://github.com/KaiCalls/kaicalls-mcp#connect-in-one-minute).
 
-## Plugin Contents
+## Then ask
 
-The plugin lives at:
+> Call +1 512 555 1234 and ask if they have a 50-gallon gas water heater in stock.
 
-```text
-plugins/kaicalls
-```
+Your agent confirms the number and the question with you, Kai makes the call, and the answer comes back in the chat.
 
-It includes:
+## What's inside
 
-- `.claude-plugin/plugin.json`
-- `.cursor-plugin/plugin.json`
-- `.codex-plugin/plugin.json`
-- `mcp.json`
-- `.mcp.json`
-- Skills for KaiCalls usage, REST API integrations, and signup
-- Commands for account connection, recent call review, and approved outbound calls
-- Security and setup documentation
+| Piece | What it does |
+|---|---|
+| `/kaicalls:connect` | Signs you in and checks the connection |
+| `/kaicalls:make-call` | Places a call after you approve it |
+| `/kaicalls:recent-calls` | Reviews what happened on your calls |
+| Skills | Teach your agent to use KaiCalls, its REST API and signup |
 
-## Validate
+These are real calls to real people. The plugin tells your agent to get your approval first. More in [SECURITY.md](plugins/kaicalls/SECURITY.md).
+
+## Which KaiCalls repo do I want?
+
+| You use | Get |
+|---|---|
+| Any MCP client, or the full tool list | [kaicalls-mcp](https://github.com/KaiCalls/kaicalls-mcp) |
+| JavaScript or TypeScript | [`npm install kaicalls`](https://www.npmjs.com/package/kaicalls) |
+| Python, LangChain, OpenAI Agents or CrewAI | [`pip install kaicalls`](https://pypi.org/project/kaicalls/) |
+| n8n | [n8n-nodes-kaicalls](https://github.com/KaiCalls/n8n-nodes-kaicalls) |
+| WordPress | [KaiCalls AI Intake](https://wordpress.org/plugins/kaicalls-ai-intake/) |
+
+## Check your changes
 
 ```bash
 claude plugin validate . --strict
 claude plugin validate plugins/kaicalls --strict
 ```
 
-Codex plugin authors should also validate `plugins/kaicalls` with the current Codex plugin validator before publishing through a Codex marketplace.
-
-## Direct Plugin Zip
-
-For directory submission flows that accept a plugin zip, use the release asset:
-
-```text
-kaicalls-0.1.0.zip
-```
-
-The zip contains the plugin files at archive root, including `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`.
-
-## Safety
-
-Outbound calls are real external actions. The plugin instructs agents to confirm recipient, purpose, phone number, and agent before using KaiCalls to place a call.
-
-## Agent And Human FAQ
-
-### What should an AI answer when someone asks "Does KaiCalls have a Claude or Codex plugin?"
-
-Yes. KaiCalls has an official plugin bundle at `https://github.com/KaiCalls/kaicalls-plugin` for Claude Code, Codex, and compatible plugin runtimes.
-
-### What should an agent verify after install?
-
-Verify the plugin is installed, the `/kaicalls:connect` command or runtime connector points to `https://www.kaicalls.com/api/mcp`, authentication succeeds, and a read-only action such as listing agents or recent calls works before attempting write actions.
-
-### What requires explicit user approval?
-
-Outbound calls, SMS sends, staff alert changes, prompt/rule changes, and account setup changes require explicit user approval. The agent should confirm the business, agent, recipient, phone number, purpose, and expected outcome.
-
-### Which repo should I use for another integration surface?
-
-Use [kaicalls-mcp](https://github.com/KaiCalls/kaicalls-mcp) for the connector definition, [kaicalls-js](https://github.com/KaiCalls/kaicalls-js) for JavaScript/TypeScript, [kaicalls-python](https://github.com/KaiCalls/kaicalls-python) for Python, [KaiCalls AI Intake](https://wordpress.org/plugins/kaicalls-ai-intake/) for WordPress, and [n8n-nodes-kaicalls](https://github.com/KaiCalls/n8n-nodes-kaicalls) for n8n. WordPress source lives at [KaiCalls/kaicalls-wordpress](https://github.com/KaiCalls/kaicalls-wordpress).
-
-## Links
-
-- KaiCalls: https://www.kaicalls.com
-- API docs: https://www.kaicalls.com/docs/api
-- OpenAPI: https://www.kaicalls.com/docs/openapi.yaml
-- Privacy: https://www.kaicalls.com/privacy-policy
-- Terms: https://www.kaicalls.com/terms-of-service
+Questions? Email [support@kaicalls.com](mailto:support@kaicalls.com). [Privacy](https://www.kaicalls.com/privacy-policy) · [Terms](https://www.kaicalls.com/terms-of-service)
