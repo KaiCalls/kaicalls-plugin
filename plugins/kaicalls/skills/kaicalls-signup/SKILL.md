@@ -19,29 +19,27 @@ The user signs in with KaiCalls and approves access. Access is scoped to the aut
 
 ## New Account
 
-API-first signup uses:
+Signup takes two requests to the same address, because KaiCalls emails the owner a code:
 
 ```text
 POST https://www.kaicalls.com/api/v1/signup
 ```
 
-Common fields:
+Fields:
 
-- `business_name`: required business name
-- `email`: required account email
-- `business_type`: optional category such as legal services, healthcare, or home services
-- `website`: optional business website
-- `phone_forward_to`: optional E.164 forwarding number
-- `plan_id`: optional plan identifier
+- `business_name`: required
+- `email`: required. It must be a real inbox, because the code goes there
+- `api_key_scopes`: the scopes the new key gets, for example `["calls:write", "calls:read", "agents:read"]`. This list is the whole list. Without it the key can't place calls
+- `business_type`, `website`, `phone_forward_to`: optional
 
 ## Signup Workflow
 
-1. Collect the business name and account email.
-2. Ask for optional business type, website, forwarding number, and plan.
-3. Submit the signup request if the user approved account creation.
-4. Tell the user to securely store the returned API key if one is returned.
-5. If a checkout URL is returned, send the user to checkout for payment capture.
-6. Use the dashboard or MCP connector after signup is complete.
+1. Collect the business name and email, and get the user's approval to create the account.
+2. Send the first request. The reply has `status: "otp_sent"` and a `challenge_id`. There is no key yet.
+3. Ask the user for the six-digit code from their email.
+4. Send the same fields again, plus `otp_code` and `challenge_id`. The reply has `api_key` and `agent_id`.
+5. Have the user store the key right away. It is shown once.
+6. Outbound calls work right away. To answer incoming calls, the user finishes setup and gets a phone number in the dashboard. Never fill in payment details.
 
 ## Safety Rules
 

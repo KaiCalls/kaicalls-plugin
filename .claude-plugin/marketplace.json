@@ -4,14 +4,14 @@
     "name": "KaiCalls",
     "email": "support@kaicalls.com"
   },
-  "description": "Official KaiCalls plugin marketplace for AI phone agents and the hosted KaiCalls MCP connector.",
-  "version": "0.1.0",
+  "description": "The official KaiCalls plugin. Give your agent a phone.",
+  "version": "0.1.1",
   "plugins": [
     {
       "name": "kaicalls",
       "source": "./plugins/kaicalls",
       "description": "Give your AI agent a phone with KaiCalls.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "KaiCalls",
         "email": "support@kaicalls.com"
